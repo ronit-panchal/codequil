@@ -1,0 +1,28 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cq-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sticker base -->
+  <rect x="6" y="10" width="52" height="38" rx="6" fill="url(#cq-bg)" stroke="#020617" stroke-width="3"/>
+
+  <!-- Folded corner -->
+  <path d="M52 10L43 19H52V10Z" fill="#E5E7EB" stroke="#020617" stroke-width="2"/>
+
+  <!-- Code brackets -->
+  <path d="M21 24L16 29L21 34" fill="none" stroke="#020617" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 24L48 29L43 34" fill="none" stroke="#020617" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- CQ monogram -->
+  <circle cx="32" cy="29" r="7.5" fill="none" stroke="#020617" stroke-width="2.4"/>
+  <path d="M35.5 32.5L39 36" stroke="#020617" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Bottom tech ticks -->
+  <rect x="14" y="41" width="6" height="3" rx="1.2" fill="#020617" opacity="0.85"/>
+  <rect x="24" y="41" width="6" height="3" rx="1.2" fill="#020617" opacity="0.75"/>
+  <rect x="34" y="41" width="6" height="3" rx="1.2" fill="#020617" opacity="0.65"/>
+  <rect x="44" y="41" width="6" height="3" rx="1.2" fill="#020617" opacity="0.55"/>
+</svg>
