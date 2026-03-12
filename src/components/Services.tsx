@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe, TrendingUp, Package, Check, ArrowRight, PenTool, Palette, Wrench } from "lucide-react";
+import { Globe, TrendingUp, Package, Check, ArrowRight, PenTool, Palette, Wrench, Phone } from "lucide-react";
 
 const services = [
   {
@@ -61,11 +61,11 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-background relative overflow-hidden">
+    <section id="services" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-muted relative overflow-hidden">
       {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-32 bg-grid opacity-30" />
-      
-      <div className="container mx-auto px-4">
+      <div className="absolute inset-0 bg-grid opacity-50" />
+
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -86,7 +86,7 @@ const Services = () => {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-12 md:mb-16">
           {services.map((service, index) => (
             <motion.div
               key={index}
@@ -132,6 +132,28 @@ const Services = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* CTA Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-foreground text-background p-4 sm:p-6 md:p-8 border-2 sm:border-4 border-foreground flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6"
+        >
+          <div>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2">
+              Not sure what you need?
+            </h3>
+            <p className="text-muted text-sm sm:text-base">Let's have a chat.</p>
+          </div>
+          <a
+            href="tel:+918287391530"
+            className="inline-flex items-center gap-2 px-5 py-3 sm:px-8 sm:py-4 bg-primary text-primary-foreground font-bold uppercase tracking-wider text-sm sm:text-base border-2 sm:border-4 border-background hover-brutal"
+          >
+            <Phone className="w-5 h-5" />
+            Book a Free Strategy Call
+          </a>
+        </motion.div>
       </div>
     </section>
   );
