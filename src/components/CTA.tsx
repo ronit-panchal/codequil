@@ -3,79 +3,68 @@ import { Phone, MessageCircle, Shield, Clock, CheckCircle } from "lucide-react";
 
 const CTA = () => {
   return (
-    <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-background relative overflow-hidden">
-      {/* Floating Decorations */}
-      <motion.div
-        className="absolute top-20 left-20 w-24 h-24 bg-primary border-4 border-foreground rotate-45"
-        animate={{ rotate: [45, 90, 45], y: [0, -20, 0] }}
-        transition={{ duration: 6, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-20 w-32 h-32 bg-secondary border-4 border-foreground rounded-full"
-        animate={{ scale: [1, 1.1, 1] }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute top-40 right-40 w-16 h-16 bg-accent border-4 border-foreground"
-        animate={{ rotate: [0, 180, 360] }}
-        transition={{ duration: 8, repeat: Infinity }}
-      />
+    <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+      {/* Premium Ambient Gradients */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[400px] h-[400px] bg-primary/20 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[400px] bg-secondary/20 blur-[130px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
+          className="max-w-5xl mx-auto"
         >
           {/* Main CTA Box */}
-          <div className="bg-foreground text-background p-8 md:p-12 border-4 border-foreground shadow-lime">
-            <div className="text-center mb-8">
-              <span className="inline-block px-4 py-2 mb-4 bg-secondary text-secondary-foreground font-mono font-bold uppercase text-sm border-4 border-background animate-pulse">
+          <div className="glass-card bg-card/60 border-primary/20 shadow-glow p-8 md:p-16 relative overflow-hidden text-center rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10 opacity-50 pointer-events-none" />
+            
+            <div className="relative z-10">
+              <span className="inline-block px-4 py-1.5 mb-8 bg-secondary/10 text-secondary border border-secondary/20 font-semibold uppercase tracking-wider text-xs rounded-full">
                 Limited Time Offer
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">
-                Ready to Grow Your Business{" "}
-                <span className="text-primary">Online?</span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                Ready to grow your{" "}
+                <span className="text-gradient-indigo">business?</span>
               </h2>
-              <p className="text-xl text-muted max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground bg-card-foreground/5 max-w-2xl mx-auto mb-10 leading-relaxed">
                 Let's discuss how we can help you build a powerful online presence and drive real business growth. Book your free consultation today.
               </p>
-            </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <a
-                href="tel:+918287391530"
-                className="inline-flex items-center gap-2 px-5 py-3 sm:px-8 sm:py-4 bg-primary text-primary-foreground font-bold uppercase tracking-wider text-sm sm:text-base border-2 sm:border-4 border-background hover-brutal w-full sm:w-auto justify-center"
-              >
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
-                Book Free Call
-              </a>
-              <a
-                href="https://wa.me/918920183166?text=Hi%2C%20I%20would%20like%20to%20view%20your%20portfolio%20and%20discuss%20a%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 sm:px-8 sm:py-4 bg-accent text-accent-foreground font-bold uppercase tracking-wider text-sm sm:text-base border-2 sm:border-4 border-background hover-brutal w-full sm:w-auto justify-center"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Connect on WhatsApp
-              </a>
-            </div>
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                <a
+                  href="tel:+918287391530"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-xl glow-hover shadow-glow-indigo transition-all"
+                >
+                  <Phone className="w-5 h-5" />
+                  <span>Book Free Call</span>
+                </a>
+                <a
+                  href="https://wa.me/918920183166"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-card text-foreground border border-border hover:bg-muted font-semibold rounded-xl transition-all shadow-soft"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Connect on WhatsApp</span>
+                </a>
+              </div>
 
-            {/* Trust Badges - always 3 in one row */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 items-center justify-items-center">
-              <div className="flex items-center gap-1 sm:gap-2 text-muted min-w-0 justify-center">
-                <Shield className="w-3 h-3 sm:w-5 sm:h-5 text-primary shrink-0" />
-                <span className="font-mono text-[10px] sm:text-sm whitespace-nowrap">100% Secure</span>
-              </div>
-              <div className="flex items-center gap-1 sm:gap-2 text-muted min-w-0 justify-center">
-                <Clock className="w-3 h-3 sm:w-5 sm:h-5 text-accent shrink-0" />
-                <span className="font-mono text-[10px] sm:text-sm whitespace-nowrap">30-min Consult</span>
-              </div>
-              <div className="flex items-center gap-1 sm:gap-2 text-muted min-w-0 justify-center">
-                <CheckCircle className="w-3 h-3 sm:w-5 sm:h-5 text-secondary shrink-0" />
-                <span className="font-mono text-[10px] sm:text-sm whitespace-nowrap">No Obligation</span>
+              {/* Trust Badges */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto items-center justify-items-center pt-8 border-t border-border">
+                <div className="flex items-center gap-2 text-foreground/80">
+                  <Shield className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-medium">100% Secure</span>
+                </div>
+                <div className="flex items-center gap-2 text-foreground/80">
+                  <Clock className="w-4 h-4 text-secondary" />
+                  <span className="text-sm font-medium">30-min Consult</span>
+                </div>
+                <div className="flex items-center gap-2 text-foreground/80">
+                  <CheckCircle className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-medium">No Obligation</span>
+                </div>
               </div>
             </div>
           </div>

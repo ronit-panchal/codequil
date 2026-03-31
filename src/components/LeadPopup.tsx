@@ -60,18 +60,18 @@ const LeadPopup = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="border-4 border-foreground shadow-brutal bg-background p-6 sm:p-8 max-w-md rounded-none">
+      <DialogContent className="glass-card bg-background/95 p-6 sm:p-8 max-w-md border border-border shadow-soft rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold font-mono uppercase">
+          <DialogTitle className="text-2xl font-bold font-heading mb-2">
             Get Free Consultation
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Share your details and we&apos;ll get back to you within 24 hours.
+            Share your details and we'll get back to you within 24 hours.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+        <form onSubmit={handleSubmit} className="space-y-5 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="popup-name" className="font-mono font-bold uppercase text-sm">
+            <Label htmlFor="popup-name" className="text-sm font-semibold text-foreground/80 tracking-wide uppercase">
               Your Name
             </Label>
             <Input
@@ -85,14 +85,14 @@ const LeadPopup = () => {
                 if (touched.name) setErrors((prev) => ({ ...prev, name: validateName(value) || undefined }));
               }}
               onBlur={() => handleBlur("name")}
-              className={`border-4 rounded-none h-11 ${errors.name ? "border-destructive focus:border-destructive" : "border-foreground focus:border-primary"}`}
+              className={`bg-background/50 border h-11 px-4 rounded-lg focus-visible:ring-1 focus-visible:ring-primary ${errors.name ? "border-destructive" : "border-border"}`}
               maxLength={50}
               autoComplete="name"
             />
             {errors.name && <p className="text-xs text-destructive font-medium">{errors.name}</p>}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="popup-phone" className="font-mono font-bold uppercase text-sm">
+            <Label htmlFor="popup-phone" className="text-sm font-semibold text-foreground/80 tracking-wide uppercase">
               Phone Number
             </Label>
             <Input
@@ -106,7 +106,7 @@ const LeadPopup = () => {
                 if (touched.phone) setErrors((prev) => ({ ...prev, phone: validatePhone(v) || undefined }));
               }}
               onBlur={() => handleBlur("phone")}
-              className={`border-4 rounded-none h-11 ${errors.phone ? "border-destructive focus:border-destructive" : "border-foreground focus:border-primary"}`}
+              className={`bg-background/50 border h-11 px-4 rounded-lg focus-visible:ring-1 focus-visible:ring-primary ${errors.phone ? "border-destructive" : "border-border"}`}
               maxLength={10}
               autoComplete="tel"
             />
@@ -114,7 +114,7 @@ const LeadPopup = () => {
           </div>
           <button
             type="submit"
-            className="w-full py-3 px-6 bg-primary text-primary-foreground font-bold uppercase tracking-wider border-4 border-foreground shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all text-sm"
+            className="w-full py-3 px-6 mt-2 bg-primary text-primary-foreground font-semibold rounded-lg shadow-glow-indigo glow-hover transition-all"
           >
             Submit
           </button>

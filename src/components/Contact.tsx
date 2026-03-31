@@ -9,23 +9,20 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email Us",
-    value: "hello@growthscale.com",
-    href: "mailto:hello@growthscale.com",
-    color: "bg-primary",
+    value: "codequil@outlook.com",
+    href: "mailto:codequil@outlook.com",
   },
   {
     icon: Phone,
     label: "Call Us",
     value: "+91 82873 91530",
     href: "tel:+918287391530",
-    color: "bg-secondary",
   },
   {
     icon: MapPin,
     label: "Visit Us",
-    value: "Delhi, India",
+    value: "Johri Enclave, Delhi - 110094, India",
     href: "#",
-    color: "bg-accent",
   },
 ];
 
@@ -63,41 +60,41 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-16 md:py-20 lg:py-24 bg-muted relative overflow-hidden">
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-grid opacity-30" />
+    <section id="contact" className="py-20 lg:py-32 bg-card relative overflow-hidden">
+      <div className="absolute inset-0 bg-dots-subtle opacity-50" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="container mx-auto px-3 sm:px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-6 sm:mb-12 md:mb-16"
+          className="text-center mb-16"
         >
-          <span className="inline-block px-2.5 py-1 sm:px-4 sm:py-2 mb-2 sm:mb-4 bg-secondary text-secondary-foreground font-mono font-bold uppercase text-[10px] sm:text-sm border-2 sm:border-4 border-foreground">
+          <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary bg-primary/10 border border-primary/20 rounded-full">
             Get In Touch
           </span>
-          <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-2 sm:mb-4">
-            Let's Start{" "}
-            <span className="text-gradient-hot">Your Project</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Let's start <br />
+            <span className="text-gradient-indigo">your project.</span>
           </h2>
-          <p className="text-xs sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto px-1 sm:px-0">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind? We'd love to hear about it. Fill out the form or reach out directly through any of these channels.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-5 sm:gap-8 md:gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <form onSubmit={handleSubmit} className="bg-card border-2 sm:border-4 border-foreground shadow-brutal p-3 sm:p-6 md:p-8">
-              <div className="space-y-3 sm:space-y-6">
+            <form onSubmit={handleSubmit} className="glass-card p-6 sm:p-8 md:p-10">
+              <div className="space-y-6">
                 <div>
-                  <label className="block font-mono font-bold uppercase text-[10px] sm:text-sm mb-1 sm:mb-2">
+                  <label className="block text-sm font-semibold mb-2 text-foreground/80 uppercase tracking-widest">
                     Your Name
                   </label>
                   <input
@@ -109,16 +106,16 @@ const Contact = () => {
                       if (errors.name) setErrors((prev) => ({ ...prev, name: validateName(value) || undefined }));
                     }}
                     onBlur={() => handleBlur("name")}
-                    className={`w-full px-2.5 py-2 sm:px-4 sm:py-3 bg-background border-2 sm:border-4 outline-none font-medium text-sm sm:text-base ${errors.name ? "border-destructive focus:border-destructive" : "border-foreground focus:border-primary"}`}
-                    placeholder="John Doe (min 2 characters)"
+                    className={`w-full bg-background/50 border ${errors.name ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"} px-4 py-3 rounded-lg outline-none transition-all shadow-sm focus:ring-1 focus:ring-primary`}
+                    placeholder="John Doe"
                     maxLength={50}
                     autoComplete="name"
                   />
-                  {errors.name && <p className="text-xs text-destructive font-medium mt-1">{errors.name}</p>}
+                  {errors.name && <p className="text-xs text-destructive font-medium mt-2">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label className="block font-mono font-bold uppercase text-[10px] sm:text-sm mb-1 sm:mb-2">
+                  <label className="block text-sm font-semibold mb-2 text-foreground/80 uppercase tracking-widest">
                     Phone Number
                   </label>
                   <input
@@ -130,23 +127,23 @@ const Contact = () => {
                       if (errors.phone) setErrors((prev) => ({ ...prev, phone: validatePhone(v) || undefined }));
                     }}
                     onBlur={() => handleBlur("phone")}
-                    className={`w-full px-2.5 py-2 sm:px-4 sm:py-3 bg-background border-2 sm:border-4 outline-none font-medium text-sm sm:text-base ${errors.phone ? "border-destructive focus:border-destructive" : "border-foreground focus:border-primary"}`}
+                    className={`w-full bg-background/50 border ${errors.phone ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"} px-4 py-3 rounded-lg outline-none transition-all shadow-sm focus:ring-1 focus:ring-primary`}
                     placeholder="10-digit number (e.g. 9876543210)"
                     maxLength={10}
                     autoComplete="tel"
                   />
-                  {errors.phone && <p className="text-xs text-destructive font-medium mt-1">{errors.phone}</p>}
+                  {errors.phone && <p className="text-xs text-destructive font-medium mt-2">{errors.phone}</p>}
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 sm:px-8 sm:py-4 bg-primary text-primary-foreground font-bold uppercase tracking-wider text-xs sm:text-base border-2 sm:border-4 border-foreground hover-brutal"
+                  className="w-full bg-primary text-primary-foreground font-semibold py-4 rounded-xl glow-hover shadow-glow-indigo flex justify-center items-center gap-2 mt-4"
                 >
-                  <Send className="w-4 h-4 sm:w-5 sm:h-5" />
-                  Send Message
+                  <Send className="w-5 h-5" />
+                  <span>Send Message</span>
                 </button>
 
-                <p className="text-center text-xs sm:text-sm text-muted-foreground">
+                <p className="text-center text-sm text-muted-foreground pt-4">
                   We'll get back to you within 24 hours.
                 </p>
               </div>
@@ -155,37 +152,37 @@ const Contact = () => {
 
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-3 sm:space-y-4 md:space-y-6"
+            className="flex flex-col gap-6"
           >
             {contactInfo.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="flex items-center gap-3 sm:gap-4 p-3 sm:p-5 md:p-6 bg-card border-2 sm:border-4 border-foreground shadow-brutal hover-brutal group"
+                className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 group hover:-translate-y-1 transition-transform"
               >
-                <div className={`${item.color} p-2.5 sm:p-4 border-2 sm:border-4 border-foreground shrink-0`}>
-                  <item.icon className="w-4 h-4 sm:w-6 sm:h-6" />
+                <div className="bg-primary/10 text-primary p-3 sm:p-4 rounded-full shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  <item.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-mono text-[10px] sm:text-sm text-muted-foreground uppercase">{item.label}</p>
-                  <p className="text-sm sm:text-lg md:text-xl font-bold truncate">{item.value}</p>
+                  <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">{item.label}</p>
+                  <p className="text-base sm:text-lg lg:text-xl font-bold text-foreground truncate">{item.value}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 sm:w-6 sm:h-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                <ArrowRight className="hidden sm:block w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:-translate-x-2 transition-all" />
               </a>
             ))}
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/918920183166?text=Hi%2C%20I%20have%20a%20project%20in%20mind."
+              href="https://wa.me/918920183166"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 sm:gap-3 p-3 sm:p-5 md:p-6 bg-secondary text-secondary-foreground border-2 sm:border-4 border-foreground shadow-brutal hover-brutal"
+              className="glass-card bg-secondary/10 border-secondary/20 hover:bg-secondary hover:text-secondary-foreground text-foreground p-5 sm:p-6 flex items-center justify-center gap-2 sm:gap-3 transition-all duration-300 group mt-4 sm:mt-auto"
             >
-              <MessageCircle className="w-4 h-4 sm:w-6 sm:h-6" />
-              <span className="text-xs sm:text-lg md:text-xl font-bold uppercase">Chat on WhatsApp</span>
+              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="text-base sm:text-lg font-bold">Chat on WhatsApp</span>
             </a>
           </motion.div>
         </div>

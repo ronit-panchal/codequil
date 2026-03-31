@@ -5,92 +5,115 @@ const projects = [
   {
     title: "Forqi-ai For Restaurants",
     category: "Website + Marketing",
-    description: "Complete digital solution for restaurants including website development, online ordering system, and digital marketing strategies to boost customer engagement and sales.",
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop",
-    color: "bg-primary",
+    description:
+      "Complete digital solution for restaurants including website development, online ordering system, and digital marketing strategies.",
+    image:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop",
+    url: "https://forqai.in/",
   },
   {
     title: "MaxEstate 128",
     category: "Real Estate",
-    description: "Modern real estate landing page showcasing premium properties with elegant design and seamless user experience.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop",
-    color: "bg-secondary",
+    description:
+      "Modern real estate landing page showcasing premium properties with elegant design and seamless user experience.",
+    image:
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop",
+    url: "https://maxestate128.net/",
   },
   {
     title: "Portfolio Website",
     category: "Website + Marketing",
-    description: "Professional portfolio website showcasing skills, projects, and achievements with integrated marketing strategies for maximum visibility and engagement.",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop",
-    color: "bg-accent",
+    description:
+      "Professional portfolio website showcasing skills, projects, and achievements with integrated marketing strategies.",
+    image:
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop",
+    url: "https://nakuljangra.netlify.app/",
   },
   {
     title: "ANG Homes",
     category: "Real Estate Website",
-    description: "Complete website development for ANG Homes Private Limited - a leading real estate company in Noida & NCR. Professional design showcasing services, properties, and 13+ years of excellence.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop",
-    color: "bg-yellow",
+    description:
+      "Complete website development for ANG Homes Private Limited - professional design showcasing properties and excellence.",
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop",
+    url: "https://www.anghomes.in/",
   },
 ];
 
 const Portfolio = () => {
   return (
-    <section id="portfolio" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-4">
+    <section
+      id="portfolio"
+      className="py-20 lg:py-32 bg-background relative overflow-hidden"
+    >
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8 sm:mb-12 md:mb-16"
+          className="text-center mb-16"
         >
-          <span className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 mb-3 sm:mb-4 bg-primary text-primary-foreground font-mono font-bold uppercase text-xs sm:text-sm border-2 sm:border-4 border-foreground">
+          <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary bg-primary/10 border border-primary/20 rounded-full">
             Our Work
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 sm:mb-4">
-            Projects That Speak{" "}
-            <span className="text-gradient-hot">Results</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Projects that <br />
+            <span className="text-gradient-indigo">speak results.</span>
           </h2>
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             A showcase of our finest work. Real projects, real results, real business impact.
           </p>
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-12">
+        <div className="grid md:grid-cols-2 gap-8 mb-20 lg:px-8">
           {projects.map((project, index) => (
-            <motion.div
+            <a
               key={index}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative bg-card border-2 sm:border-4 border-foreground shadow-brutal hover-brutal overflow-hidden"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
             >
-              {/* Image */}
-              <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden border-b-2 sm:border-b-4 border-foreground">
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[16/10] bg-muted/20 border border-border cursor-pointer"
+              >
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className={`absolute top-2 left-2 sm:top-4 sm:left-4 ${project.color} px-2 py-0.5 sm:px-4 sm:py-1 font-mono font-bold text-xs sm:text-sm uppercase border-2 sm:border-4 border-foreground`}>
-                  {project.category}
+
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
+
+                <div className="absolute inset-0 p-5 sm:p-6 md:p-8 flex flex-col justify-end translate-y-0 md:translate-y-6 md:group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="bg-primary/20 backdrop-blur-md text-primary w-fit px-2.5 py-1 md:px-3 md:py-1 text-[10px] md:text-xs font-semibold rounded-full mb-2 md:mb-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                    {project.category}
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 md:mb-3 text-foreground leading-tight">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm md:text-base text-muted-foreground line-clamp-2 md:line-clamp-none mb-4 md:mb-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-150">
+                    {project.description}
+                  </p>
+
+                  <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-200">
+                    <span className="inline-flex items-center gap-2 text-sm md:text-base font-semibold text-primary">
+                      Visit Website
+                      <ExternalLink className="w-3.5 h-3.5 md:w-4 md:h-4 md:group-hover:-translate-y-0.5 md:group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-4 sm:p-5 md:p-6">
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3">{project.title}</h3>
-                <p className="text-muted-foreground text-sm sm:text-base mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-none">{project.description}</p>
-                <button className="inline-flex items-center gap-1.5 sm:gap-2 font-bold uppercase text-xs sm:text-sm hover:text-primary transition-colors">
-                  View Project
-                  <ExternalLink className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Decorative Corner */}
-              <div className={`absolute bottom-0 right-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 ${project.color} border-t-2 border-l-2 sm:border-t-4 sm:border-l-4 border-foreground`} />
-            </motion.div>
+              </motion.div>
+            </a>
           ))}
         </div>
 
@@ -102,13 +125,13 @@ const Portfolio = () => {
           className="text-center"
         >
           <a
-            href="https://wa.me/918920183166?text=Hi%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20GrowthScale%20and%20get%20a%20quote."
+            href="https://wa.me/918920183166?text=Hi%2C%20I%20would%20like%20to%20discuss%20a%20project."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 sm:gap-3 px-5 py-3 sm:px-8 sm:py-4 bg-secondary text-secondary-foreground font-bold uppercase tracking-wider text-sm sm:text-base border-2 sm:border-4 border-foreground shadow-brutal hover-brutal"
+            className="inline-flex items-center gap-3 px-8 py-4 glass-card bg-secondary/10 border-secondary/20 hover:bg-secondary hover:text-secondary-foreground transition-all duration-300 font-semibold"
           >
             <MessageCircle className="w-5 h-5" />
-            Connect on WhatsApp
+            <span>Connect on WhatsApp</span>
           </a>
         </motion.div>
       </div>

@@ -16,48 +16,45 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background border-b-4 border-foreground">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-panel">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
           <motion.a
             href="#"
             className="flex items-center shrink-0"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.02 }}
           >
-            <Logo variant="solid" className="h-10 sm:h-12 md:h-14 lg:h-16" />
+            <Logo variant="solid" className="h-10 sm:h-12" />
           </motion.a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-4">
             {navLinks.map((link) => (
-              <motion.a
+              <a
                 key={link.name}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium uppercase tracking-wider border-2 border-transparent hover:border-foreground hover:bg-primary transition-all"
-                whileHover={{ y: -2 }}
+                className="text-sm font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.name}
-              </motion.a>
+              </a>
             ))}
           </div>
 
           {/* CTA Button */}
-          <motion.a
+          <a
             href="tel:+918287391530"
-            className="hidden lg:flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground font-bold uppercase tracking-wider border-4 border-foreground shadow-brutal hover-brutal"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="hidden xl:flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground font-bold uppercase tracking-wider text-sm rounded-lg glow-hover"
           >
             <Phone size={18} />
             Get Free Consultation
-          </motion.a>
+          </a>
 
           {/* Mobile Menu Button */}
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 border-4 border-foreground bg-primary"
-            whileTap={{ scale: 0.9 }}
+            className="xl:hidden p-2 rounded-lg bg-card border border-border text-foreground glow-hover"
+            whileTap={{ scale: 0.95 }}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </motion.button>
@@ -71,18 +68,18 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden bg-background border-t-4 border-foreground overflow-hidden"
+            className="xl:hidden bg-background/95 backdrop-blur-xl border-t border-border overflow-hidden shadow-soft"
           >
-            <div className="container mx-auto px-4 py-4 sm:py-6 space-y-1 sm:space-y-2">
+            <div className="container mx-auto px-4 py-6 space-y-3">
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
                   href={link.href}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: index * 0.05 }}
                   onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 text-lg font-bold uppercase border-4 border-foreground hover:bg-primary transition-colors"
+                  className="block px-4 py-3 text-sm font-bold uppercase text-foreground bg-card border border-border rounded-lg glow-hover"
                 >
                   {link.name}
                 </motion.a>
@@ -91,8 +88,8 @@ const Navbar = () => {
                 href="tel:+918287391530"
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: navLinks.length * 0.1 }}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-secondary text-secondary-foreground font-bold uppercase text-sm sm:text-base border-2 sm:border-4 border-foreground"
+                transition={{ delay: navLinks.length * 0.05 }}
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-lg font-bold uppercase text-base glow-hover"
               >
                 <Phone size={18} />
                 Get Free Consultation

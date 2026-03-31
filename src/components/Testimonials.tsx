@@ -5,15 +5,15 @@ import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 const testimonialsData = [
   {
     quote: "Very good work by the team. Website design was professional and traffic increased alot after that. Communication could be little faster but overall happy with result.",
-    name: "Rahul Sharma",
-    role: "Founder, Delhi Tech Solutions",
+    name: "Jade Adams",
+    role: "Founder, TechVanch",
     image: "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?w=150&h=150&fit=crop&crop=faces",
     rating: 4,
   },
   {
     quote: "They made complete website for my boutique with online ordering. Sales have improved and customers are happy with the new look. Definately recommend them!",
-    name: "Priya Patel",
-    role: "Owner, Mumbai Fashion Hub",
+    name: "Mira Smith",
+    role: "Co-Founder, Xenon Industries",
     image: "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=150&h=150&fit=crop&crop=faces",
     rating: 5,
   },
@@ -67,7 +67,7 @@ const testimonialsData = [
     rating: 5,
   },
   {
-    quote: "Quick turnaround and good communication. Our restaurant website looks great and online orders have increased. Thank you GrowthScale!",
+    quote: "Quick turnaround and good communication. Our restaurant website looks great and online orders have increased. Thank you CodeQuil!",
     name: "Meera Krishnan",
     role: "Owner, Bengaluru Eats",
     image: "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?w=150&h=150&fit=crop&crop=faces",
@@ -110,7 +110,7 @@ const testimonialsData = [
   },
 ];
 
-const GAP = 20;
+const GAP = 24;
 const AUTO_SLIDE_INTERVAL = 4000;
 const MOBILE_BREAKPOINT = 768; // below = 1 card, above = 3 cards
 
@@ -134,28 +134,29 @@ const TestimonialCard = ({
   width: number;
 }) => (
   <div
-    className="bg-background text-foreground p-4 sm:p-5 md:p-6 border-2 sm:border-4 border-background hover:border-primary transition-colors relative shrink-0 min-w-0"
+    className="glass-card p-8 flex flex-col justify-between shrink-0 min-w-0 h-full"
     style={{ width: `${width}px` }}
   >
-    <Quote className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-primary mb-3 sm:mb-4" />
-    <div className="flex gap-0.5 sm:gap-1 mb-3 sm:mb-4">
-      {[...Array(5)].map((_, i) => (
-        <Star
-          key={i}
-          className={`w-4 h-4 sm:w-5 sm:h-5 ${i < rating ? "text-yellow fill-yellow" : "text-muted"}`}
-        />
-      ))}
+    <div className="mb-8">
+      <div className="flex gap-1 mb-6">
+        {[...Array(5)].map((_, i) => (
+          <Star
+            key={i}
+            className={`w-4 h-4 ${i < rating ? "text-primary fill-primary" : "text-muted"}`}
+          />
+        ))}
+      </div>
+      <p className="text-muted-foreground text-sm md:text-base italic leading-relaxed line-clamp-4 relative z-10">"{quote}"</p>
     </div>
-    <p className="text-muted-foreground text-sm sm:text-base mb-4 sm:mb-6 italic line-clamp-4">"{quote}"</p>
-    <div className="flex items-center gap-3 sm:gap-4">
+    <div className="flex items-center gap-4 mt-auto pt-4 border-t border-border">
       <img
         src={image}
         alt={name}
-        className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 object-cover border-2 sm:border-4 border-foreground shrink-0"
+        className="w-12 h-12 rounded-full object-cover shrink-0 border border-border"
       />
       <div className="min-w-0">
-        <p className="font-bold text-sm sm:text-base">{name}</p>
-        <p className="text-xs sm:text-sm text-muted-foreground">{role}</p>
+        <p className="font-semibold text-foreground truncate">{name}</p>
+        <p className="text-xs text-muted-foreground truncate">{role}</p>
       </div>
     </div>
   </div>
@@ -221,45 +222,47 @@ const Testimonials = () => {
   const offset = -currentIndex * stepPx;
 
   return (
-    <section id="testimonials" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-foreground text-background relative overflow-hidden">
-      <div className="container mx-auto px-4">
+    <section id="testimonials" className="py-20 lg:py-32 bg-background relative overflow-hidden">
+      <div className="absolute inset-0 bg-dots-subtle opacity-50" />
+
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8 sm:mb-12 md:mb-16"
+          className="text-center mb-16"
         >
-          <span className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 mb-3 sm:mb-4 bg-accent text-accent-foreground font-mono font-bold uppercase text-xs sm:text-sm border-2 sm:border-4 border-background">
+          <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary bg-primary/10 border border-primary/20 rounded-full">
             Testimonials
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 sm:mb-4">
-            What Our Clients{" "}
-            <span className="text-primary">Say</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Trusted by founders {" "}
+            <span className="text-gradient-teal">across India</span>
           </h2>
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted max-w-2xl mx-auto">
-            Don't just take our word for it. Here's what business owners and founders across India have to say about working with us.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Don't just take our word for it. Here's what business owners and founders have to say about working with us.
           </p>
         </motion.div>
 
         {/* Carousel with arrows - 3 cards, one-by-one slide */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* Left arrow */}
           <button
             onClick={goPrev}
             aria-label="Previous testimonials"
-            className="flex shrink-0 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-background text-foreground border-2 sm:border-4 border-background shadow-brutal hover:bg-primary hover:border-primary transition-colors"
+            className="flex shrink-0 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full glass-card hover:bg-primary hover:text-primary-foreground transition-all duration-300 group"
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 group-hover:-translate-x-0.5 transition-transform" />
           </button>
 
           {/* Viewport: exactly 3 cards visible */}
-          <div ref={viewportRef} className="flex-1 overflow-hidden min-w-0 w-full">
+          <div ref={viewportRef} className="flex-1 overflow-hidden min-w-0 w-full py-4">
             <motion.div
-              className="flex"
+              className="flex items-stretch"
               style={{ gap: GAP }}
               animate={{ x: offset }}
-              transition={{ type: "tween", duration: skipTransition ? 0 : 0.5, ease: "easeInOut" }}
+              transition={{ type: "tween", duration: skipTransition ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               {testimonials.map((t, index) => (
                 <TestimonialCard
@@ -279,9 +282,9 @@ const Testimonials = () => {
           <button
             onClick={goNext}
             aria-label="Next testimonials"
-            className="flex shrink-0 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-background text-foreground border-2 sm:border-4 border-background shadow-brutal hover:bg-primary hover:border-primary transition-colors"
+            className="flex shrink-0 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full glass-card hover:bg-primary hover:text-primary-foreground transition-all duration-300 group"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-# GrowthScale - Digital Agency
+# CodeQuil - Digital Agency
 
 Web development & digital marketing agency website built with React, TypeScript, and Tailwind CSS.
 

@@ -14,7 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Space Grotesk", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        heading: ["Syne", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
@@ -51,11 +52,8 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        lime: "hsl(var(--lime))",
-        magenta: "hsl(var(--magenta))",
-        cyan: "hsl(var(--cyan))",
-        yellow: "hsl(var(--yellow))",
-        "electric-blue": "hsl(var(--electric-blue))",
+        indigo: "hsl(var(--indigo))",
+        teal: "hsl(var(--teal))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -73,11 +71,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        brutal: "var(--shadow-brutal)",
-        "brutal-lg": "var(--shadow-brutal-lg)",
-        lime: "var(--shadow-lime)",
-        magenta: "var(--shadow-magenta)",
-        cyan: "var(--shadow-cyan)",
+        soft: "var(--shadow-soft)",
+        glow: "var(--shadow-glow)",
+        "glow-indigo": "var(--shadow-glow-indigo)",
+        "glow-teal": "var(--shadow-glow-teal)",
       },
       keyframes: {
         "accordion-down": {

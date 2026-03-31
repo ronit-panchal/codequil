@@ -1,69 +1,82 @@
 import { motion } from "framer-motion";
-import { Globe, TrendingUp } from "lucide-react";
+import { Globe, TrendingUp, Instagram, Twitter, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background py-10 sm:py-12 md:py-16 border-t-2 sm:border-t-4 border-primary">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-10 md:mb-12">
+    <footer className="bg-background pt-20 pb-10 border-t border-border relative overflow-hidden">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-primary/5 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+        <div className="grid md:grid-cols-3 gap-12 lg:gap-16 mb-16">
           {/* Brand */}
-          <div>
-            <div className="mb-3 sm:mb-4">
-              <Logo className="text-xl sm:text-2xl md:text-3xl" />
+          <div className="col-span-1 md:col-span-1">
+            <div className="mb-6">
+              <Logo className="text-2xl" />
             </div>
-            <p className="text-muted mb-6">
-              Transform Your Digital Presence. Join hundreds of businesses scaling with our expert strategies.
+            <p className="text-muted-foreground max-w-sm leading-relaxed">
+              Transform Your Digital Presence. Join leading businesses scaling with our premium design and expert strategies.
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="flex items-center gap-2 text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-4">
+            <h4 className="flex items-center gap-3 text-lg font-bold mb-6 text-foreground">
               <Globe className="w-5 h-5 text-primary" />
               Web Development
             </h4>
-            <p className="text-muted">
-              Modern, fast, and responsive websites built for conversion.
+            <p className="text-muted-foreground leading-relaxed">
+              Modern, fast, and responsive websites built for conversion and designed for scale.
             </p>
           </div>
 
           <div>
-            <h4 className="flex items-center gap-2 text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-4">
+            <h4 className="flex items-center gap-3 text-lg font-bold mb-6 text-foreground">
               <TrendingUp className="w-5 h-5 text-secondary" />
               Digital Marketing
             </h4>
-            <p className="text-muted">
-              Targeted strategies to grow your reach and ROI.
+            <p className="text-muted-foreground leading-relaxed">
+              Targeted strategies, SEO, and paid campaigns designed to grow your reach and maximize ROI.
             </p>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 border-t-2 border-muted">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-muted font-mono text-sm">
-              © 2026 GrowthScale. All rights reserved.
-            </p>
+        <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-muted-foreground text-sm font-medium tracking-wide">
+            © {new Date().getFullYear()} Codequil. All rights reserved.
+          </p>
 
-            {/* Decorative Elements */}
-            <div className="flex items-center gap-4">
-              <motion.div
-                className="w-4 h-4 bg-primary"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div
-                className="w-4 h-4 bg-secondary rounded-full"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <motion.div
-                className="w-4 h-4 bg-accent"
-                animate={{ rotate: [0, 45, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </div>
+          {/* Social Links */}
+          <div className="flex items-center gap-4">
+            <a href="https://www.instagram.com/codequil/" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="Instagram">
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a href="#" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="Twitter">
+              <Twitter className="w-4 h-4" />
+            </a>
+            <a href="https://wa.me/918920183166" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="WhatsApp">
+              <MessageCircle className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* Decorative Elements */}
+          <div className="flex items-center gap-6">
+            <motion.div
+              className="w-2 h-2 rounded-full bg-primary"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.div
+              className="w-2 h-2 rounded-full bg-secondary"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: 1 }}
+            />
+            <motion.div
+              className="w-2 h-2 rounded-full bg-primary"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: 2 }}
+            />
           </div>
         </div>
       </div>
