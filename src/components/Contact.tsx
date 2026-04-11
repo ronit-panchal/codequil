@@ -9,14 +9,14 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email Us",
-    value: "codequil@outlook.com",
-    href: "mailto:codequil@outlook.com",
+    value: "codequil@yahoo.com",
+    href: "mailto:codequil@yahoo.com",
   },
   {
     icon: Phone,
     label: "Call Us",
-    value: "+91 82873 91530",
-    href: "tel:+918287391530",
+    value: "+91 8076856024",
+    href: "tel:+918076856024",
   },
   {
     icon: MapPin,

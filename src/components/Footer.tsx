@@ -52,7 +52,7 @@ const Footer = () => {
             <a href="https://www.instagram.com/codequil/" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="Instagram">
               <Instagram className="w-4 h-4" />
             </a>
-            <a href="#" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="Twitter">
+            <a href="https://x.com/codequil" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="Twitter">
               <Twitter className="w-4 h-4" />
             </a>
             <a href="https://wa.me/918920183166" className="p-2 text-muted-foreground hover:text-primary transition-colors bg-muted/20 hover:bg-primary/10 rounded-full" aria-label="WhatsApp">
