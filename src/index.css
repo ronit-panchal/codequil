@@ -101,11 +101,11 @@
   }
 
   .glass-card {
-    @apply bg-[#111118]/80 backdrop-blur-xl border border-[#1E1E2E] shadow-soft rounded-xl transition-all duration-300;
+    @apply bg-card/80 backdrop-blur-xl border border-border shadow-soft rounded-xl transition-all duration-300;
   }
 
   .glass-panel {
-    @apply bg-background/80 backdrop-blur-md border border-x-0 border-t-0 border-[#1E1E2E];
+    @apply bg-background/80 backdrop-blur-md border-b border-border;
   }
 
   .glow-hover {
